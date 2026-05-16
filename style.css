@@ -681,16 +681,20 @@ body {
     justify-content: center;
     align-items: center;
     text-align: center;
+    padding: 20px;
 }
 
 .lock-content {
     color: var(--neon-cyan);
     font-family: var(--font-display);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
 }
 
 .rotate-animation {
     font-size: 48px;
-    margin-bottom: 20px;
     animation: rotatePhone 2s ease-in-out infinite;
 }
 
@@ -700,34 +704,104 @@ body {
     100% { transform: rotate(-90deg); }
 }
 
-@media screen and (max-aspect-ratio: 1/1) and (max-width: 768px) {
-    /* Display lock on tall mobile devices */
+/* Force Landscape on Mobile */
+@media screen and (orientation: portrait) {
     .landscape-lock {
         display: flex;
     }
 }
 
-@media (max-width: 600px) {
+/* Base Responsive Adjustments */
+@media screen and (max-width: 1024px) {
+    .game-title { font-size: 42px; }
+    .hud { padding: 0 30px; }
+    .hud-value { font-size: 20px; }
+}
+
+@media screen and (max-width: 768px) {
     .glass-card {
-        padding: 30px 20px;
+        padding: 25px 30px;
+        width: 95%;
     }
-    .game-title {
-        font-size: 36px;
-    }
+    .game-title { font-size: 32px; letter-spacing: 4px; }
+    .instructions-grid { gap: 15px; margin-bottom: 25px; }
+    .instruction-item { padding: 12px; }
+    .key-icon { font-size: 12px; padding: 6px 10px; }
+    
+    .hud { top: 10px; padding: 0 20px; }
+    .hud-panel { padding: 6px 12px; }
+    .hud-value { font-size: 18px; }
+}
+
+/* Specifically for small height landscape (Phones) */
+@media screen and (max-height: 500px) and (orientation: landscape) {
     .hud {
+        top: 5px;
         padding: 0 15px;
-        top: 15px;
     }
+    
     .hud-panel {
-        padding: 8px 15px;
+        padding: 4px 10px;
+        border-radius: 4px 10px 4px 4px;
     }
+
+    .hud-label { font-size: 8px; margin-bottom: 2px; }
+    .hud-value { font-size: 16px; }
+    .shield-bar-wrapper { width: 60px; height: 8px; }
+    .shield-container i { font-size: 14px; }
+
+    .glass-card {
+        padding: 15px 25px;
+        max-width: 600px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 20px;
+        text-align: left;
+    }
+
+    .glass-card::before { height: 3px; }
+    
+    .glitch-wrapper, .game-subtitle, .high-score-banner {
+        grid-column: 1;
+        margin-bottom: 10px;
+    }
+
     .instructions-grid {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+        margin-bottom: 0;
         grid-template-columns: 1fr;
-        gap: 10px;
+        gap: 8px;
     }
-    .shield-bar-wrapper {
-        width: 60px;
+
+    .menu-actions {
+        grid-column: 1 / span 2;
+        justify-content: flex-start;
+        gap: 15px;
+        margin-top: 10px;
     }
+
+    .game-title { font-size: 28px; }
+    .game-subtitle { font-size: 10px; margin-bottom: 5px; }
+    .cyber-btn { padding: 10px 25px; font-size: 14px; }
+    .audio-btn { width: 35px; height: 35px; font-size: 14px; }
+    
+    .instruction-item {
+        flex-direction: row;
+        padding: 6px 12px;
+        justify-content: flex-start;
+    }
+    
+    .instruction-item span { margin-top: 0; margin-left: 10px; font-size: 11px; }
+
+    .stats-grid { margin-bottom: 10px; }
+    .stat-card { padding: 8px; }
+    .stat-value { font-size: 18px; }
+}
+
+@media screen and (max-height: 400px) {
+    .game-footer { display: none; }
 }
 
 /* === SPLASH SCREEN SPECIFICS === */
