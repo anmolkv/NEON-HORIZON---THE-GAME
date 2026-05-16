@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Neon Horizon - An adrenaline-fueled, cyberpunk-themed arcade flying game. Navigate through neon skyscrapers, collect energy orbs, and survive the endless night.">
+    <title>Neon Horizon // Cyberpunk Arcade Flight</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Glowing Grid and Atmosphere -->
+    <div class="cyber-bg">
+        <div class="grid"></div>
+        <div class="vignette"></div>
+        <div class="glow-orb glow-1"></div>
+        <div class="glow-orb glow-2"></div>
+    </div>
+
+    <!-- Game Container -->
+    <main class="game-container" id="gameContainer">
+        <!-- Top HUD -->
+        <header class="hud" id="hud">
+            <div class="hud-panel score-panel">
+                <span class="hud-label">SCORE</span>
+                <span class="hud-value" id="scoreDisplay">00000</span>
+            </div>
+            <div class="hud-panel multiplier-panel">
+                <span class="hud-label">MULT</span>
+                <span class="hud-value" id="multiplierDisplay">1.0x</span>
+            </div>
+            <div class="hud-panel right-panel">
+
+                <div class="hud-item shield-container" id="shieldIndicator">
+                    <i class="fa-solid fa-shield-halved icon-inactive"></i>
+                    <div class="shield-bar-wrapper">
+                        <div class="shield-bar" id="shieldBar"></div>
+                    </div>
+                </div>
+                <div class="hud-item distance-container">
+                    <span class="hud-label">DIST</span>
+                    <span class="hud-value" id="distanceDisplay">0m</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- HTML5 Game Canvas -->
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- UI Overlays -->
+        <!-- 0. Splash Screen Overlay -->
+        <div class="overlay" id="splashOverlay">
+            <div class="splash-content">
+                <div class="love-text-wrapper">
+                    <span class="made-with">MADE WITH</span>
+                    <div class="heart-container">
+                        <i class="fa-solid fa-heart beat-animation"></i>
+                    </div>
+                    <span class="made-by">BY <span class="anmol-text">ANMOL</span></span>
+                </div>
+                <div class="loading-bar-container">
+                    <div class="loading-bar-fill" id="splashLoadingBar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. Start Menu Overlay -->
+        <div class="overlay active" id="startOverlay">
+            <div class="overlay-content glass-card">
+                <div class="glitch-wrapper">
+                    <h1 class="game-title" data-text="NEON HORIZON">NEON HORIZON</h1>
+                </div>
+                <p class="game-subtitle">SURVIVE THE ENDLESS CYBER SKY</p>
+                
+                <div class="high-score-banner">
+                    <i class="fa-solid fa-trophy"></i>
+                    <span>BEST: <strong id="menuBestScore">0</strong></span>
+                </div>
+
+                <div class="instructions-grid">
+                    <div class="instruction-item">
+                        <div class="key-icon"><i class="fa-solid fa-arrow-up"></i></div>
+                        <div class="key-icon">SPACE</div>
+                        <span>Thrust Up</span>
+                    </div>
+                    <div class="instruction-item">
+                        <div class="key-icon"><i class="fa-solid fa-mouse-pointer"></i></div>
+                        <div class="key-icon"><i class="fa-solid fa-hand-pointer"></i></div>
+                        <span>Hold to Fly Up</span>
+                    </div>
+
+                </div>
+
+                <div class="menu-actions">
+                    <button class="cyber-btn btn-primary" id="startBtn">
+                        <span class="btn-text">INITIATE FLIGHT</span>
+                        <span class="btn-glitch"></span>
+                    </button>
+                    <div class="audio-toggle-container">
+                        <button class="audio-btn" id="audioToggle" aria-label="Toggle Audio">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Game Over Overlay -->
+        <div class="overlay" id="gameOverOverlay">
+            <div class="overlay-content glass-card border-danger">
+                <h2 class="overlay-title text-danger glow-red">CONNECTION LOST</h2>
+                <p class="game-subtitle">SYSTEM CRITICALLY DAMAGED</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">FINAL SCORE</span>
+                        <span class="stat-value text-cyan" id="finalScore">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">DISTANCE</span>
+                        <span class="stat-value text-pink" id="finalDistance">0m</span>
+                    </div>
+                </div>
+
+                <div class="new-best-badge hidden" id="newBestBadge">
+                    <i class="fa-solid fa-crown"></i> NEW LOCAL RECORD!
+                </div>
+
+                <div class="menu-actions flex-col">
+                    <button class="cyber-btn btn-secondary" id="restartBtn">
+                        <span class="btn-text">REBOOT SYSTEM</span>
+                        <span class="btn-glitch"></span>
+                    </button>
+                    <button class="text-btn" id="backToMenuBtn">MAIN MENU</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Pause Overlay -->
+        <div class="overlay" id="pauseOverlay">
+            <div class="overlay-content glass-card">
+                <h2 class="overlay-title">SYSTEM PAUSED</h2>
+                <p class="game-subtitle">FLIGHT SEQUENCE SUSPENDED</p>
+                
+                <div class="menu-actions flex-col">
+                    <button class="cyber-btn btn-primary" id="resumeBtn">
+                        <span class="btn-text">RESUME</span>
+                    </button>
+                    <button class="text-btn" id="pauseQuitBtn">ABORT MISSION</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Warning / Landscape Lock Overlay -->
+        <div class="landscape-lock" id="landscapeLock">
+            <div class="lock-content">
+                <i class="fa-solid fa-mobile-screen-button rotate-animation"></i>
+                <p>PLEASE ROTATE DEVICE TO LANDSCAPE</p>
+            </div>
+        </div>
+
+        <!-- In-game prompt (Tap to Start, etc.) -->
+        <div class="game-toast" id="toastMessage"></div>
+    </main>
+
+    <!-- Background music synth attribution / minimalist footer -->
+    <footer class="game-footer">
+        <span class="system-log"><i class="fa-solid fa-terminal"></i> SYSTEM.STATUS // OPERATIONAL</span>
+    </footer>
+
+    <script src="game.js"></script>
+</body>
+</html>
